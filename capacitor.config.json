@@ -1,0 +1,22 @@
+{
+  "appId": "in.trustleaf.app",
+  "appName": "TrustLeaf",
+  "webDir": "www",
+  "backgroundColor": "#0D3B2E",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "StatusBar": {
+      "backgroundColor": "#0D3B2E",
+      "style": "DARK",
+      "overlaysWebView": false
+    }
+  }
+}

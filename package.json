@@ -1,0 +1,30 @@
+{
+  "name": "trustleaf",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TrustLeaf — verify digitally signed Indian government PDFs and handle everyday document tasks, on-device.",
+  "type": "module",
+  "scripts": {
+    "vendor": "node scripts/copy-vendor.mjs",
+    "serve": "node scripts/serve.mjs",
+    "android:init": "cap add android && node scripts/patch-android.mjs",
+    "sync": "node scripts/copy-vendor.mjs && cap sync android",
+    "open": "cap open android",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "heic2any": "0.0.4",
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.2.108"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}
