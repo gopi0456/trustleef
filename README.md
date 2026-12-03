@@ -95,6 +95,9 @@ Run `supabase/trustleaf_update_1_8_0_activity.sql` once. Every check, verified c
 
 ## 1.8.1 - folded lists, save folders
 Lists fold with a count. Every Save has a "Save in folder" picker (sub-folder of Documents/TrustLeaf; existing ones are suggested, new names are created). Scan documents names files doc_NNNN and draws a new number after each PDF. No SQL changes.
+<<<<<<< HEAD
 
 ## 1.9.0 - shared root certificates
 Run `supabase/trustleaf_update_1_9_0_roots.sql` once. Admin > More > Trust store: roots downloaded or imported can be shared with every phone (checkbox, or "Share all with every phone"). Phones pull the shared roots when the app opens or after sign-in and keep the last copy for offline use. "Stop sharing" removes one from every phone.
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533

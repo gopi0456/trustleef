@@ -3,7 +3,10 @@
 import { certsFromFile } from './core/pdfsig.js';
 import { fingerprint } from './core/x509.js';
 import { store } from './lib/platform.js';
+<<<<<<< HEAD
 import { rpc, getToken } from './lib/cloud.js';
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
 
 let cache = null;
 
@@ -27,9 +30,12 @@ async function bundled() {
 export async function loadTrust(force = false) {
   if (cache && !force) return cache;
   const items = await bundled();
+<<<<<<< HEAD
   for (const u of store.get('trustOnline', [])) {
     try { const c = certsFromFile(fromB64(u.b64))[0]; items.push({ cert: c, fp: u.fp, source: 'shared' }); } catch {}
   }
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   for (const u of store.get('trust', [])) {
     try { const c = certsFromFile(fromB64(u.b64))[0]; items.push({ cert: c, fp: u.fp, source: u.src || 'imported' }); } catch {}
   }
@@ -51,7 +57,10 @@ export async function importCerts(file) {
   }
   store.set('trust', saved);
   await loadTrust(true);
+<<<<<<< HEAD
   importCerts.last = certs;   // everything in the file, so the admin can share it even if it was already here
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   return added;
 }
 
@@ -63,6 +72,7 @@ export async function removeCert(fp) {
 // Official root certificates published by the Controller of Certifying Authorities.
 export const OFFICIAL_ROOTS = [
   { name: 'CCA India 2022', url: 'https://cca.gov.in/cca/sites/default/files/files/CCAIndia2022.cer' },
+<<<<<<< HEAD
   { name: 'CCA India 2022 SPL', url: 'https://cca.gov.in/cca/sites/default/files/files/CCAIndia2022SPL.cer' },
   // older roots: expired, but documents signed while they were valid still chain to them
   { name: 'CCA India 2015 SPL', url: 'https://cca.gov.in/cca/sites/default/files/files/CCAIndia2015.cer' },
@@ -70,6 +80,10 @@ export const OFFICIAL_ROOTS = [
   { name: 'CCA India 2011', url: 'https://cca.gov.in/cca/sites/default/files/files/cca%20india%202011.cer' },
   { name: 'CCA India 2007', url: 'https://cca.gov.in/cca/sites/default/files/files/cca%20india%202007.cer' },
   { name: 'CCA India 2002', url: 'https://cca.gov.in/cca/sites/default/files/files/cca%20india.cer' },
+=======
+  { name: 'CCA India 2014', url: 'https://cca.gov.in/cca/sites/default/files/files/CCAIndia2014.cer' },
+  { name: 'CCA India 2015', url: 'https://cca.gov.in/cca/sites/default/files/files/CCAIndia2015.cer' },
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
 ];
 
 /** Download the CCA roots straight from cca.gov.in into the trust store. Returns names added. */
@@ -92,6 +106,7 @@ export async function downloadOfficialRoots(fetcher) {
   await loadTrust(true);
   return { added, errors };
 }
+<<<<<<< HEAD
 
 
 // ---- roots shared by the admin with every phone (kept in Supabase, pulled on start) ----
@@ -131,3 +146,5 @@ export async function shareAllLocal() {
   return shareRoots(certs.filter(Boolean));
 }
 export async function unshareRoot(fp) { await rpc('trustleaf_admin_root_remove', { p_fp: fp }); await syncOnlineRoots(); }
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533

@@ -2,7 +2,11 @@
 // Used by the Verify tab (batch mode) and by every document page.
 import { el, esc, dropzone, toast, statusIcon, ICONS } from './lib/ui.js';
 import { validatePdf } from './core/pdfsig.js';
+<<<<<<< HEAD
 import { loadTrust, downloadOfficialRoots, syncOnlineRoots } from './trust.js';
+=======
+import { loadTrust, downloadOfficialRoots } from './trust.js';
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
 import { fetchBytes, fetchOnce, online, saveFile, downloadFile, shareFile } from './lib/platform.js';
 import { makeVerifiedCopy, openPdf, closePdf, passwordFor, rememberPassword } from './lib/pdf.js';
 import { makeDecrypter, isEncrypted } from './core/pdfcrypt.js';
@@ -12,7 +16,10 @@ import { jszip } from './lib/vendor.js';
 import { kb } from './lib/img.js';
 import { detectDocType } from './data.js';
 import { recordCheck, recordCopy } from './lib/stats.js';
+<<<<<<< HEAD
 import { isAdmin } from './lib/auth.js';
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
 
 export const MAX_MB = 25;
 
@@ -21,7 +28,10 @@ let rootsPromise = null;
 export async function ensureRoots(force = false) {
   const t = await loadTrust();
   if ((t.list.length && !force) || !online()) return t;
+<<<<<<< HEAD
   if (!isAdmin()) { await syncOnlineRoots(); return loadTrust(true); }   // users receive the roots the admin shares
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   rootsPromise = rootsPromise || downloadOfficialRoots(fetchOnce).finally(() => { rootsPromise = null; });
   const r = await rootsPromise;
   if (r.added.length) toast(`Added ${r.added.join(', ')} from cca.gov.in`, 'ok');

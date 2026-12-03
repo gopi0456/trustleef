@@ -1,6 +1,11 @@
 // TrustLeaf — app shell, router and views.
+<<<<<<< HEAD
 import { el, esc, $, $$, dropzone, toast, confirmBox, ICONS } from './lib/ui.js';
 import { loadTrust, importCerts, removeCert, downloadOfficialRoots, syncOnlineRoots, shareRoots, shareAllLocal, unshareRoot } from './trust.js';
+=======
+import { el, esc, $, $$, dropzone, toast, ICONS } from './lib/ui.js';
+import { loadTrust, importCerts, removeCert, downloadOfficialRoots } from './trust.js';
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
 import { fetchOnce, isNative, openExternal } from './lib/platform.js';
 import { TOOLS } from './tools.js';
 import { DOC_TYPES, MARKS, DOC_GROUPS, ISSUERS, CAS, GUIDES, CHANGELOG } from './data.js';
@@ -70,7 +75,11 @@ function route() {
   if (!auth.user) {
     document.body.classList.add('noauth');
     view.replaceChildren(); view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+<<<<<<< HEAD
     renderAuth(view, async () => { location.hash = '#/'; await Promise.race([syncOnlineRoots(), new Promise((r) => setTimeout(r, 4000))]); route(); });
+=======
+    renderAuth(view, () => { location.hash = '#/'; route(); });
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
     window.scrollTo(0, 0);
     return;
   }
@@ -144,6 +153,7 @@ const tile = (t) => `<a class="tile card-cream ${lockedCls(t.id)}" href="#/tool/
 
 /* ---------------- Verify ---------------- */
 function rootsBanner(onReady) {
+<<<<<<< HEAD
   const admin = isAdmin();
   const b = el(`<div class="banner card-cream">
     <span class="banner-icon">${ICONS.key}</span>
@@ -155,6 +165,16 @@ function rootsBanner(onReady) {
     e.target.disabled = true; e.target.textContent = admin ? 'Downloading…' : 'Loading…';
     const t = await ensureRoots(true);
     if (t.list.length) { b.remove(); onReady(); } else { e.target.disabled = false; e.target.textContent = 'Try again'; if (!admin) toast('No certificates are published yet - please ask the admin', 'bad'); }
+=======
+  const b = el(`<div class="banner card-cream">
+    <span class="banner-icon">${ICONS.key}</span>
+    <div><b>Get India's root certificate</b><p>The chain check needs the official <i>CCA India 2022</i> root. Tap below and the app downloads it from cca.gov.in for you (internet needed, one time only).</p>
+    <div class="row gap"><button class="btn gold small" data-get>Download from cca.gov.in</button></div></div></div>`);
+  b.querySelector('[data-get]').onclick = async (e) => {
+    e.target.disabled = true; e.target.textContent = 'Downloading…';
+    const t = await ensureRoots(true);
+    if (t.list.length) { b.remove(); onReady(); } else { e.target.disabled = false; e.target.textContent = 'Try again'; }
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   };
   return b;
 }
@@ -290,6 +310,7 @@ function guidePage(id) {
 
 /* ---------------- Trust store ---------------- */
 async function trustPage() {
+<<<<<<< HEAD
   const admin = isAdmin();
   view.append(header('Trust store', admin ? 'Root certificates the chain check accepts' : 'Root certificates TrustLeaf trusts', true));
   const info = el(`<div class="card-cream pad prose">
@@ -299,10 +320,18 @@ async function trustPage() {
     <div class="row gap wrap"><button class="btn gold small" data-get>Download from cca.gov.in</button><button class="btn ghost small" data-open>Open cca.gov.in</button><button class="btn ghost small" data-shareall>Share all with every phone</button></div></div>`);
   const readOnly = el('<div class="card-cream pad prose"><p>A document passes only when its signature chain ends at one of these official roots published by the Controller of Certifying Authorities (CCA), Government of India. The list is kept up to date for you.</p></div>');
   if (admin) {
+=======
+  view.append(header('Trust store', 'Root certificates the chain check accepts', true));
+  const info = el(`<div class="card-cream pad prose">
+    <p>Signatures are accepted only when their chain ends at a certificate listed here. Tap <b>Download from cca.gov.in</b> to fetch the official CCA India 2022, 2014 and 2015 roots automatically, or import a .cer file yourself.</p>
+    <p class="fine">To confirm a root is genuine, compare its fingerprint below with the one CCA sends to verifyroot@cca.gov.in.</p>
+    <div class="row gap wrap"><button class="btn gold small" data-get>Download from cca.gov.in</button><button class="btn ghost small" data-open>Open cca.gov.in</button></div></div>`);
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   info.querySelector('[data-open]').onclick = () => openExternal('https://cca.gov.in/root_certificate.html');
   info.querySelector('[data-get]').onclick = async (e) => {
     e.target.disabled = true; e.target.textContent = 'Downloading…';
     const r = await downloadOfficialRoots(fetchOnce);
+<<<<<<< HEAD
     if (r.added.length && info.querySelector('[data-share]').checked) { try { await shareAllLocal(); toast('Shared with all phones', 'ok'); } catch (x) { toast('Not shared: ' + x.message, 'bad'); } }
     const failed = r.errors.length ? ` · ${r.errors.length} could not be downloaded (${r.errors.map((x) => x.split(':')[0].replace('CCA India ', '')).join(', ')}) - tap again later` : '';
     toast((r.added.length ? `Added ${r.added.join(', ')}` : r.errors.length ? 'Could not reach cca.gov.in' : 'Already up to date') + (r.added.length ? failed : ''), r.errors.length && !r.added.length ? 'bad' : 'ok');
@@ -325,6 +354,16 @@ async function trustPage() {
         if (info.querySelector('[data-share]').checked && importCerts.last?.length) { try { await shareRoots(importCerts.last); msg += ' · shared with all phones'; } catch (x) { msg += ' · not shared: ' + x.message; } }
         toast(msg, 'ok');
       }
+=======
+    toast(r.added.length ? `Added ${r.added.join(', ')}` : r.errors.length ? 'Could not reach cca.gov.in' : 'Already up to date', r.errors.length && !r.added.length ? 'bad' : 'ok');
+    e.target.disabled = false; e.target.textContent = 'Download from cca.gov.in';
+    draw();
+  };
+  const list = el('<div class="stack"></div>');
+  const dz = dropzone({ accept: '.cer,.crt,.der,.pem,.p7b,.p7c,application/x-x509-ca-cert,application/pkix-cert,*/*', title: 'Import certificate', hint: '.cer, .crt, .der, .pem or .p7b', icon: 'key' }, async (files) => {
+    for (const f of files) {
+      try { const added = await importCerts(f); toast(added.length ? `Added ${added.map((c) => c.subject.map.CN).join(', ')}` : 'Already in trust store', 'ok'); }
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
       catch (e) { toast(`${f.name}: ${e.message}`, 'bad'); }
     }
     draw();
@@ -334,6 +373,7 @@ async function trustPage() {
     list.replaceChildren(...(t.list.length ? t.list.map((i) => {
       const n = el(`<div class="lib card-green-gold"><span class="tile-icon">${ICONS.shield}</span><div>
         <b>${esc(i.cert.subject.map.CN || i.cert.subject.text)}</b>
+<<<<<<< HEAD
         <small>${esc(i.cert.subject.map.O || '')} · valid ${fmtDay(i.cert.notBefore)} → ${fmtDay(i.cert.notAfter)}${admin ? ' · ' + (i.source === 'shared' ? 'shared with all phones' : i.source) : ''}</small>
         ${admin ? `<code class="fp">${i.fp.match(/.{2}/g).join(':')}</code>` : `<span class="pill ${new Date(i.cert.notAfter) > new Date() ? 'gold' : ''}">${new Date(i.cert.notAfter) > new Date() ? 'Current' : 'Expired - kept for older documents'}</span>`}
         ${admin && i.source !== 'bundled' ? `<button class="btn ghost-light small" data-rm>${i.source === 'shared' ? 'Stop sharing' : 'Remove'}</button>` : ''}</div></div>`);
@@ -347,6 +387,17 @@ async function trustPage() {
     }) : [el('<p class="muted center">No trusted roots yet.</p>')]));
   };
   view.append(...(admin ? [info, dz, list] : [readOnly, list]));
+=======
+        <small>${esc(i.cert.subject.map.O || '')} · valid ${fmtDay(i.cert.notBefore)} → ${fmtDay(i.cert.notAfter)} · ${i.source}</small>
+        <code class="fp">${i.fp.match(/.{2}/g).join(':')}</code>
+        ${i.source === 'imported' ? '<button class="btn ghost-light small" data-rm>Remove</button>' : ''}</div></div>`);
+      const rm = n.querySelector('[data-rm]');
+      if (rm) rm.onclick = async () => { await removeCert(i.fp); draw(); };
+      return n;
+    }) : [el('<p class="muted center">No trusted roots yet.</p>')]));
+  };
+  view.append(info, dz, list);
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   draw();
 }
 
@@ -413,7 +464,11 @@ function more() {
   const items = [
     ['#/profile', 'user', 'My profile', 'Contact admin · app updates · password'],
     ...(isAdmin() ? [['#/admin', 'key', 'Admin panel', 'Users, menu access, app updates']] : []),
+<<<<<<< HEAD
     ['#/trust', 'key', 'Trust store', isAdmin() ? 'Manage root certificates' : 'Root certificates in use'],
+=======
+    ['#/trust', 'key', 'Trust store', 'Manage root certificates'],
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
     ['#/guides', 'book', 'Guides', 'Results, re-saving, CCA chain, Adobe fix'],
     ['#/library/cas', 'shield', 'Certificate authorities', 'India\'s licensed CAs'],
   ];
@@ -460,7 +515,11 @@ window.addEventListener('hashchange', route);
 
 async function boot() {
   view.innerHTML = '<div class="splash"><div class="auth-mark">CL</div><p>Opening TrustLeaf…</p></div>';
+<<<<<<< HEAD
   if (hasToken()) { try { await refresh(); } catch {} flushStats(); await Promise.race([syncOnlineRoots(), new Promise((r) => setTimeout(r, 4000))]); }
+=======
+  if (hasToken()) { try { await refresh(); } catch {} flushStats(); }
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   route();
 }
 boot();
@@ -471,7 +530,11 @@ async function recheck(force = false) {
   if (!auth.user || (!force && Date.now() - lastCheck < 60000)) return;
   lastCheck = Date.now();
   try { await refresh(); } catch {}
+<<<<<<< HEAD
   flushStats(); syncOnlineRoots();
+=======
+  flushStats();
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   // only re-draw when something the user is looking at has just been closed
   const need = gateFor(location.hash || '#/');
   if (!auth.user || forceUpdate() || (need && !can(need))) route();

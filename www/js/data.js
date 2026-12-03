@@ -110,10 +110,13 @@ export const PHOTO_SIZES = [
 ];
 
 export const CHANGELOG = [
+<<<<<<< HEAD
   { v: '1.9.1', date: '2026-12-04', notes: 'Normal users no longer download roots from cca.gov.in: they receive the roots the admin shares, automatically. If none are published yet they see a Load certificates button instead.' },
   { v: '1.9.0', date: '2026-12-04', notes: 'Root certificates now sync: the admin imports or downloads a root once, shares it, and every phone receives it automatically when the app opens. The existing download and import options stay.' },
   { v: '1.8.3', date: '2026-12-04', notes: 'Trust store: normal users now see the root certificates (name, issuer, validity, current or expired) without fingerprints or import/download/remove buttons. The admin keeps full control.' },
   { v: '1.8.2', date: '2026-12-04', notes: 'Trust store: Download from cca.gov.in now fetches every official CCA India root (2022, 2022 SPL, 2015 SPL, 2014, 2011, 2007, 2002) and says which ones could not be downloaded.' },
+=======
+>>>>>>> fea6959e5ff63fa5aae5e1f6ad381e1ca0ea9533
   { v: '1.8.1', date: '2026-12-03', notes: 'Activity lists (by menu, by document type, recent) and the More page lists now fold open and closed. Saving: pick or create a folder inside Documents/TrustLeaf (existing folders are suggested as you type); scanned PDFs get a default name doc_ plus a random number that changes after each PDF.' },
   { v: '1.8.0', date: '2026-12-03', notes: 'Usage is now counted online. More shows the totals for all users (documents checked, passed, by document type and by menu). Each user sees their own activity in Profile, and the admin sees every user\'s counts and history in the user panel.' },
   { v: '1.7.4', date: '2026-12-03', notes: 'Scan documents: each file is now one row with its name above and its pages scrolling sideways, so a long PDF no longer fills the screen. The page total stays at the top. Move, add, rotate or delete any page; move or remove a whole row.' },
